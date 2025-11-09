@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Child Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🎮 Child Login</h1>
+  <form id="childLoginForm">
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <button type="submit">Login</button>
+    <button type="button" onclick="window.location.href='index.html'">⬅️ Back</button>
+
+  </form>
+
+  <p id="loginError" style="color:red;"></p>
+
+   <!-- مكتبة Supabase -->
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://awgrbkqpooyvaopydaic.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3Z3Jia3Fwb295dmFvcHlkYWljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjExNTQ5MjIsImV4cCI6MjA3NjczMDkyMn0.my5SzWCKrtcyGKHItsEq8xW__NsAVaPALdFyGYWSWjo";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const loginForm = document.getElementById("childLoginForm");
+  const loginError = document.getElementById("loginError");
+
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    try {
+      // 🟣 نجيب بيانات الطفل من قاعدة البيانات
+      const { data, error } = await supabase
+        .from("children")
+        .select("email, password")
+        .eq("email", email)
+        .single();
+
+      if (error || !data) {
+        loginError.textContent = "❌ Account not found!";
+        console.error(error);
+        return;
+      }
+
+      // 🔓 نقارن الباسوورد مباشرة (بدون تشفير)
+if (data.password !== password) {
+  loginError.textContent = "❌ Wrong password!";
+  return;
+}
+
+      // ✅ تسجيل الدخول ناجح
+      alert("✅ Login successful!");
+      localStorage.setItem("childEmail", email);
+      window.location.href = "childDashboard.html";
+    } catch (err) {
+      console.error(err);
+      loginError.textContent = "❌ " + err.message;
+    }
+  });
+</script>
+</body>
+</html>

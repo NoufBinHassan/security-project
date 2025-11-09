@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Kids</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🌐 Welcome to Cyber Kids!</h1>
+  <p>Learn how to protect yourself online in a fun way 🎮</p>
+
+  <div id="roleSelection">
+    <h2>Select Your Role</h2>
+    <button id="childBtn">Child 🧒</button>
+    <button id="parentBtn">Parent 👨‍👩‍👧</button>
+    <button id="teacherBtn" onclick="window.location.href='teacherLogin.html'">Teacher 👩‍🏫</button>
+  </div>
+
+
+  <!-- Child Options -->
+  <div id="childOptions" style="display:none;">
+    <h3>Are you a new user or already registered?</h3>
+    <button id="childSignUpBtn">Sign Up</button>
+    <button id="childLoginBtn">Login</button>
+  </div>
+
+  <!-- Forms -->
+  <div id="authForms" style="display:none;">
+    <h2 id="formTitle"></h2>
+
+    <!-- Parent Options -->
+    <div id="parentOptions" style="display:none;">
+      <h3>Parent Options</h3>
+      <button id="parentSignUpBtn">Sign Up</button>
+      <button id="parentLoginBtn">Login</button>
+    </div>
+
+    <!-- Parent Login Form -->
+    <form id="loginParentForm" style="display:none;">
+      <input type="email" id="loginParentEmail" placeholder="Parent Email" required>
+      <input type="password" id="loginParentPassword" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <button type="button" id="backFromParentLogin">⬅️ Back</button>
+    </form>
+
+    <!-- Child Sign Up Form -->
+    <form id="signupChildForm" style="display:none;">
+      <input type="text" id="firstName" placeholder="First Name" required>
+      <input type="text" id="lastName" placeholder="Last Name" required>
+      <input type="email" id="childEmail" placeholder="Email" required>
+      <input type="number" id="childAge" placeholder="Age" required>
+      <input type="password" id="childPassword" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+      <button type="button" id="backFromChildSignup">⬅️ Back</button>
+    </form>
+
+    <!-- Parent Sign Up Form -->
+    <form id="signupParentForm" style="display:none;">
+      <input type="email" id="ParentEmail" placeholder="Parent Email" required>
+      <input type="email" id="childEmailParent" placeholder="Child's Email" required>
+      <input type="number" id="childAgeParent" placeholder="Child's Age" required>
+      <input type="password" id="parentPassword" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+      <button type="button" id="backFromParentSignup">⬅️ Back</button>
+    </form>
+
+    
+     
+
+
+    </form>
+  </div>
+
+  <!-- Supabase Library -->
+   
+
+   
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="main.js"></script>
+</body>
+</html>

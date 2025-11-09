@@ -1,0 +1,181 @@
+/* ============ General Layout ============ */
+body {
+  font-family: 'Poppins', 'Comic Sans MS', sans-serif;
+  background: linear-gradient(135deg, #d4f1f9, #ffe2f0);
+  text-align: center;
+  margin: 0;
+  padding: 30px;
+  color: #333;
+}
+
+/* ============ Headings ============ */
+h1 {
+  color: #2e8b57;
+  font-size: 38px;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px #ffffff;
+}
+
+h2, h3 {
+  color: #444;
+  margin-bottom: 10px;
+}
+
+/* ============ Paragraphs ============ */
+p {
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* ============ Main Container ============ */
+#roleSelection, #authForms {
+  background-color: #ffffffc9;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  display: inline-block;
+  padding: 25px 40px;
+  margin-top: 20px;
+  max-width: 400px;
+}
+
+/* ============ Buttons ============ */
+button {
+  margin: 8px;
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Role Buttons */
+#childBtn {
+  background-color: #ffb6c1;
+  color: #fff;
+}
+#parentBtn {
+  background-color: #87cefa;
+  color: #fff;
+}
+#teacherBtn {
+  background-color: #90ee90;
+  color: #fff;
+}
+
+/* Action Buttons */
+#backFromParentLogin, #backFromParentSignup, #backFromChildSignup, #backFromTeacherLogin {
+  background-color: #dcdcdc;
+  color: #333;
+}
+
+button[type="submit"] {
+  background-color: #4caf50;
+  color: white;
+}
+
+button[type="submit"]:hover {
+  background-color: #3e8e41;
+}
+
+/* ============ Input Fields ============ */
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 12px;
+  width: 85%;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  transition: 0.3s ease;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 5px rgba(76,175,80,0.3);
+  outline: none;
+}
+
+/* ============ Tables ============ */
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: white;
+}
+
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+th {
+  background-color: #4caf50;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* ============ Dashboard Headings ============ */
+#childGames button, #teacherStudentProgress button {
+  background-color: #ffa07a;
+  color: white;
+  border-radius: 10px;
+}
+
+#childGames button:hover {
+  background-color: #ff7f50;
+}
+/* ===== Center the Auth Forms perfectly ===== */
+#authForms {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#authForms form {
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Keep the boxes fixed width and centered */
+#authForms, #roleSelection {
+  max-width: 400px;
+  width: 90%;
+}
+
+
+
+/* ============ Responsive Design ============ */
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  #roleSelection, #authForms {
+    width: 90%;
+    padding: 20px;
+  }
+
+  button {
+    width: 100%;
+    margin: 8px 0;
+  }
+}

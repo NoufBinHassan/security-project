@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parent Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>👨‍👩‍👧 Parent Dashboard</h1>
+  <p>View your child's progress and completed games/quizzes!</p>
+
+  <div id="parentChildProgress">
+    Loading child progress...
+  </div>
+
+  <!-- Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+  
+  const SUPABASE_URL = "https://awgrbkqpooyvaopydaic.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3Z3Jia3Fwb295dmFvcHlkYWljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjExNTQ5MjIsImV4cCI6MjA3NjczMDkyMn0.my5SzWCKrtcyGKHItsEq8xW__NsAVaPALdFyGYWSWjo";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function loadChildProgress() {
+    const parentEmail = localStorage.getItem("parentEmail");
+    if (!parentEmail) {
+      document.getElementById("parentChildProgress").textContent = "No parent logged in!";
+      return;
+    }
+
+    // نجيب childEmail من جدول parents
+    const { data: parentData, error: parentError } = await supabase
+      .from("parents")
+      .select("childEmail")
+      .eq("email", parentEmail)
+      .single();
+
+    if (parentError || !parentData) {
+      document.getElementById("parentChildProgress").textContent = "Cannot find your child!";
+      return;
+    }
+
+    const childEmail = parentData.childEmail;
+
+    // نجيب بيانات الطفل
+    const { data: childData, error: childError } = await supabase
+      .from("children")
+      .select("firstName, lastName, age, progress")
+      .eq("email", childEmail)
+      .single();
+
+    if (childError || !childData) {
+      document.getElementById("parentChildProgress").textContent =
+        "Cannot load child's data!";
+      return;
+    }
+
+    const progress = childData.progress || { gamesCompleted: 0, quizzesCompleted: 0 };
+
+    document.getElementById("parentChildProgress").innerHTML = `
+      <h2>${childData.firstName} ${childData.lastName}</h2>
+      <p>Age: ${childData.age}</p>
+      <p>Games Completed: ${progress.gamesCompleted}</p>
+      <p>Quizzes Completed: ${progress.quizzesCompleted}</p>
+    `;
+  }
+
+  loadChildProgress();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Child Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🎮 Child Dashboard</h1>
+  <p id="welcomeChild">Loading...</p>
+  <p id="progressChild">Progress: Loading...</p>
+  <p>Select a game or quiz to play and learn about online safety!</p>
+
+  <div id="childGames">
+    <button id="game1Btn">Game 1 🧩</button>
+    <button id="game2Btn">Game 2 🧩</button>
+    <button id="quiz1Btn">Quiz 1 ❓</button>
+  </div>
+
+
+  <div id="progress">
+    <p>Games completed: <span id="gamesCompleted">0</span></p>
+    <p>Quizzes completed: <span id="quizzesCompleted">0</span></p>
+  </div>
+
+  <!-- Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+
+    const SUPABASE_URL = "https://awgrbkqpooyvaopydaic.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3Z3Jia3Fwb295dmFvcHlkYWljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjExNTQ5MjIsImV4cCI6MjA3NjczMDkyMn0.my5SzWCKrtcyGKHItsEq8xW__NsAVaPALdFyGYWSWjo"; // ضع مفتاحك هنا
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+     
+    async function loadChild() {
+      const email = localStorage.getItem("childEmail");
+      if (!email) return;
+
+      const { data, error } = await supabase
+        .from("children")
+        .select("*")
+        .eq("email", email)
+        .single();
+
+      if (error) {
+        document.getElementById("welcomeChild").textContent = "Error loading data";
+      } else {
+        document.getElementById("welcomeChild").textContent = `Welcome, ${data.firstName} ${data.lastName}!`;
+        const progress = data.progress || { gamesCompleted: 0, quizzesCompleted: 0 };
+        document.getElementById("gamesCompleted").textContent = progress.gamesCompleted;
+        document.getElementById("quizzesCompleted").textContent = progress.quizzesCompleted;
+      }
+    }
+
+    loadChild();
+
+window.addEventListener("pageshow", () => {
+  loadChild(); // يعيد تحميل progress إذا رجع للصفحة من لعبة
+});
+    // تحديث التقدم عند الضغط على الألعاب أو الكويز
+    async function completeGame() {
+      const email = localStorage.getItem("childEmail");
+      const { data, error } = await supabase
+        .from("children")
+        .select("progress")
+        .eq("email", email)
+        .single();
+
+      if (!error) {
+        let progress = data.progress || { gamesCompleted: 0, quizzesCompleted: 0 };
+        progress.gamesCompleted += 1;
+
+        await supabase
+          .from("children")
+          .update({ progress })
+          .eq("email", email);
+
+        document.getElementById("gamesCompleted").textContent = progress.gamesCompleted;
+      }
+    }
+
+    async function completeQuiz() {
+      const email = localStorage.getItem("childEmail");
+      const { data, error } = await supabase
+        .from("children")
+        .select("progress")
+        .eq("email", email)
+        .single();
+
+      if (!error) {
+        let progress = data.progress || { gamesCompleted: 0, quizzesCompleted: 0 };
+        progress.quizzesCompleted += 1;
+
+        await supabase
+          .from("children")
+          .update({ progress })
+          .eq("email", email);
+
+        document.getElementById("quizzesCompleted").textContent = progress.quizzesCompleted;
+      }
+    }
+
+   // Game 1 Button - يفتح صفحة اللعبة الجديدة
+document.getElementById("game1Btn").addEventListener("click", () => {
+  window.location.href = "game1.html";
+});
+
+// Game 2 Button - يفتح صفحة اللعبة الثانية
+document.getElementById("game2Btn").addEventListener("click", () => {
+  window.location.href = "game2.html";
+});
+
+// Quiz 1 Button - يفتح صفحة الكويز
+document.getElementById("quiz1Btn").addEventListener("click", () => {
+  window.location.href = "quiz1.html";
+});
+  
+
+
+  </script>
+</body>
+</html>
